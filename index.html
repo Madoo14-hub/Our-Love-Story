@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Our Love Story ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: Georgia, serif;
+        background: #160b12;
+        color: #fff5f7;
+        overflow-x: hidden;
+      }
+
+      /* FLOATING HEARTS */
+
+      .heart {
+        position: fixed;
+        bottom: -50px;
+        color: #ff9fb3;
+        font-size: 22px;
+        opacity: 0.5;
+        animation: float 8s linear infinite;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 0.6;
+        }
+
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* COMMON */
+
+      section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 50px 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      button {
+        border: none;
+        padding: 15px 30px;
+        border-radius: 30px;
+        background: #f19aaa;
+        color: #2b1019;
+        font-size: 16px;
+        cursor: pointer;
+        font-family: Georgia, serif;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+        background: #ffc5d0;
+      }
+
+      /* OPENING */
+
+      #opening {
+        background: radial-gradient(
+          circle at center,
+          #64283d 0%,
+          #2c101c 45%,
+          #160b12 100%
+        );
+      }
+
+      .opening-content {
+        max-width: 800px;
+      }
+
+      .small {
+        color: #e7a5b5;
+        font-size: 18px;
+        margin-bottom: 25px;
+      }
+
+      .opening-content h1 {
+        font-size: clamp(45px, 9vw, 90px);
+        margin-bottom: 25px;
+      }
+
+      .opening-content p {
+        font-size: 20px;
+        line-height: 1.8;
+        color: #e8d0d6;
+        margin-bottom: 35px;
+      }
+
+      /* BIRTHDAY */
+
+      #birthday {
+        background: linear-gradient(180deg, #160b12, #3d1727);
+      }
+
+      .birthday-card {
+        max-width: 650px;
+        padding: 55px 35px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+      }
+
+      .cake {
+        font-size: 75px;
+        margin-bottom: 20px;
+      }
+
+      .birthday-card h2 {
+        font-size: clamp(35px, 7vw, 55px);
+        color: #ffb6c4;
+        margin-bottom: 25px;
+      }
+
+      .birthday-card p {
+        color: #ead9de;
+        line-height: 1.8;
+        font-size: 18px;
+        margin-bottom: 25px;
+      }
+
+      /* STORY */
+
+      #story {
+        background: #160b12;
+        flex-direction: column;
+      }
+
+      .section-title {
+        font-size: clamp(35px, 7vw, 55px);
+        margin-bottom: 15px;
+      }
+
+      .subtitle {
+        color: #dca9b6;
+        margin-bottom: 50px;
+      }
+
+      .timeline {
+        width: min(800px, 95%);
+        position: relative;
+        margin-bottom: 45px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #b95873;
+      }
+
+      .timeline-item {
+        position: relative;
+        margin: 45px 0;
+      }
+
+      .date {
+        color: #f19aaa;
+        font-size: 19px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .timeline-card {
+        max-width: 550px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+      }
+
+      .timeline-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .emoji {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+
+      .timeline-card h3 {
+        font-size: 27px;
+        margin-bottom: 15px;
+      }
+
+      .timeline-card p {
+        color: #dfc8ce;
+        line-height: 1.8;
+        font-size: 17px;
+      }
+
+      /* REASONS */
+
+      #reasons {
+        background: #24101a;
+        flex-direction: column;
+      }
+
+      .reasons {
+        max-width: 750px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-bottom: 45px;
+      }
+
+      .reason {
+        padding: 22px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.07);
+        color: #f0dce1;
+        transition: 0.3s;
+      }
+
+      .reason:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /* SORRY */
+
+      #sorry {
+        background: linear-gradient(180deg, #24101a, #321420);
+        flex-direction: column;
+      }
+
+      .letter {
+        max-width: 680px;
+        padding: 50px 40px;
+        background: #fff8f5;
+        color: #381821;
+        border-radius: 8px;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+        margin-bottom: 40px;
+      }
+
+      .letter-icon {
+        font-size: 60px;
+        margin-bottom: 15px;
+      }
+
+      .letter h2 {
+        color: #7d3045;
+        font-size: 40px;
+        margin-bottom: 30px;
+      }
+
+      .letter p {
+        line-height: 1.9;
+        margin-bottom: 20px;
+        font-size: 17px;
+      }
+
+      .signature {
+        color: #8d3c50;
+        font-style: italic;
+        margin-top: 30px;
+      }
+
+      /* LOVE LETTER */
+
+      #letter {
+        background: #160b12;
+        flex-direction: column;
+      }
+
+      /* FINAL */
+
+      #final {
+        background: radial-gradient(circle, #68283f, #160b12 70%);
+      }
+
+      .final-content {
+        max-width: 750px;
+      }
+
+      .big-heart {
+        font-size: 90px;
+        animation: heartbeat 1.5s infinite;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      .final-content h2 {
+        font-size: 45px;
+        margin: 25px 0;
+      }
+
+      .final-content h1 {
+        font-size: clamp(40px, 8vw, 75px);
+        color: #ffb6c4;
+        margin: 25px 0;
+      }
+
+      .final-content p {
+        font-size: 20px;
+        line-height: 1.8;
+        color: #ead5da;
+      }
+
+      .forever {
+        margin-top: 25px;
+        color: #f1a6b7 !important;
+      }
+
+      /* MOBILE */
+
+      @media (max-width: 600px) {
+        .reasons {
+          grid-template-columns: 1fr;
+          width: 90%;
+        }
+
+        .timeline::before {
+          display: none;
+        }
+
+        .timeline-card {
+          padding: 25px 20px;
+        }
+
+        .letter {
+          padding: 35px 22px;
+        }
+
+        .section-title {
+          font-size: 35px;
+        }
+
+        .birthday-card {
+          padding: 40px 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FLOATING HEARTS -->
+
+    <div class="heart" style="left: 10%; animation-delay: 0s">♡</div>
+    <div class="heart" style="left: 25%; animation-delay: 2s">♡</div>
+    <div class="heart" style="left: 45%; animation-delay: 4s">♡</div>
+    <div class="heart" style="left: 65%; animation-delay: 1s">♡</div>
+    <div class="heart" style="left: 85%; animation-delay: 3s">♡</div>
+
+    <!-- OPENING -->
+
+    <section id="opening">
+      <div class="opening-content">
+        <p class="small">A little story about us...</p>
+
+        <h1>Our Love Story ❤️</h1>
+
+        <p>
+          Some stories are written in books.<br />
+          Ours is written in memories.
+        </p>
+
+        <button onclick="startStory()">Start Our Story →</button>
+      </div>
+    </section>
+
+    <!-- BIRTHDAY -->
+
+    <section id="birthday" class="hidden">
+      <div class="birthday-card">
+        <div class="cake">🎂</div>
+
+        <h2>Happy Birthday, My Love ❤️</h2>
+
+        <p>
+          Today is not just another day. It's the day the person who became such
+          a beautiful part of my life was born.
+        </p>
+
+        <p>So I made something special... just for you. ❤️</p>
+
+        <button onclick="showSection('story')">Open Our Story ↓</button>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+
+    <section id="story" class="hidden">
+      <h2 class="section-title">How Our Story Began 💕</h2>
+
+      <p class="subtitle">Three dates that changed everything.</p>
+
+      <div class="timeline">
+        <!-- 13 MARCH -->
+
+        <div class="timeline-item">
+          <div class="date">13.03.2026</div>
+
+          <div class="timeline-card">
+            <div class="emoji">💌</div>
+
+            <h3>The Day Everything Changed</h3>
+
+            <p>
+              The day you proposed to me. One question that changed our lives
+              and started our story.
+            </p>
+          </div>
+        </div>
+
+        <!-- 14 MARCH -->
+
+        <div class="timeline-item">
+          <div class="date">14.03.2026</div>
+
+          <div class="timeline-card">
+            <div class="emoji">❤️</div>
+
+            <h3>My Answer</h3>
+
+            <p>
+              And the next day, I said yes. Yes to you, yes to us, and yes to
+              this beautiful beginning.
+            </p>
+          </div>
+        </div>
+
+        <!-- 21 MARCH -->
+
+        <div class="timeline-item">
+          <div class="date">21.03.2026</div>
+
+          <div class="timeline-card">
+            <div class="emoji">🌷</div>
+
+            <h3>Our First Outing</h3>
+
+            <p>
+              21st March 2026. The first time we went out together. Our first
+              little adventure as "us". ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="showSection('reasons')">Continue Our Story →</button>
+    </section>
+
+    <!-- THINGS I LOVE ABOUT YOU -->
+
+    <section id="reasons" class="hidden">
+      <h2 class="section-title">Things I Love About You ❤️</h2>
+
+      <p class="subtitle">And I could keep adding to this list forever...</p>
+
+      <div class="reasons">
+        <div class="reason">♡ Your smile</div>
+
+        <div class="reason">♡ The way you care about me</div>
+
+        <div class="reason">♡ The little things you do</div>
+
+        <div class="reason">♡ How you make me smile</div>
+
+        <div class="reason">♡ Your silly side 😂</div>
+
+        <div class="reason">♡ The way you make me feel special</div>
+
+        <div class="reason">♡ The memories we create</div>
+
+        <div class="reason">♡ Simply... you ❤️</div>
+      </div>
+
+      <button onclick="showSection('sorry')">One Thing I Want To Say ❤️‍🩹</button>
+    </section>
+
+    <!-- I'M SORRY -->
+
+    <section id="sorry" class="hidden">
+      <div class="letter">
+        <div class="letter-icon">❤️‍🩹</div>
+
+        <h2>I'm Sorry, Myluhh</h2>
+
+        <p>Myluhh, naa unna apo apo hurt panniruken...</p>
+
+        <p>
+          Yosikama sila vaartha vitruven. Adhu unakku evlo kashtama
+          irundhirukkum nu yosichu paakumbodhu romba feel aagudhu. 🥺
+        </p>
+
+        <p>
+          Nee hurt aanaalum, kovama irundhaalum, enkitaye vaa... enna vittu
+          pogadha. ❤️
+        </p>
+
+        <p>
+          <strong> I'm sorry. Romba romba sorry. </strong>
+        </p>
+
+        <p>
+          Naa pannadhu thappu nu purinjikiten. Inime yosikama vaartha vidaama,
+          unna hurt pannaama unna nalla pathukuren. 🫶🏻
+        </p>
+
+        <p>Unna hurt panna enakku oru naalum intention illa.</p>
+
+        <p>I love you, myluhh. ❤️‍🩹</p>
+
+        <p class="signature">
+          Inime konjam better-aa love panren... promise. 🙂↔️❤️
+        </p>
+      </div>
+
+      <button onclick="showSection('letter')">Continue Our Story → ❤️</button>
+    </section>
+
+    <!-- PERSONAL LETTER -->
+
+    <section id="letter" class="hidden">
+      <div class="letter">
+        <div class="letter-icon">💌</div>
+
+        <h2>A Letter For You</h2>
+
+        <p>My love,</p>
+
+        <p>
+          I don't know where this story will take us, but I'm really happy that
+          it started with you.
+        </p>
+
+        <p>
+          From 13.03.2026, when you proposed, to 14.03.2026, when I said yes,
+          and 21.03.2026, when we went out together for the first time...
+        </p>
+
+        <p>
+          Every little moment has become a part of a story that means so much to
+          me.
+        </p>
+
+        <p>Thank you for being a beautiful part of my life.</p>
+
+        <p>Happy Birthday, my love. ❤️</p>
+
+        <p class="signature">
+          With all my love,<br />
+          MADHUMITHA ❤️
+        </p>
+      </div>
+
+      <button onclick="showFinal()">One Last Surprise ✨</button>
+    </section>
+
+    <!-- FINAL SURPRISE -->
+
+    <section id="final" class="hidden">
+      <div class="final-content">
+        <div class="big-heart">❤️</div>
+
+        <h2>Here's To Our Story</h2>
+
+        <p>If I could choose my favourite person all over again...</p>
+
+        <h1>I'd still choose you.</h1>
+
+        <p>Happy Birthday, my love. 🎂❤️</p>
+
+        <p class="forever">This is only the beginning of our story. ♾️</p>
+      </div>
+    </section>
+
+    <script>
+      /* START STORY */
+
+      function startStory() {
+        document.getElementById("opening").style.display = "none";
+
+        document.getElementById("birthday").classList.remove("hidden");
+
+        window.scrollTo(0, 0);
+
+        confetti();
+      }
+
+      /* SHOW NEXT SECTION */
+
+      function showSection(id) {
+        const section = document.getElementById(id);
+
+        section.classList.remove("hidden");
+
+        setTimeout(function () {
+          section.scrollIntoView({
+            behavior: "smooth",
+          });
+        }, 100);
+      }
+
+      /* FINAL SURPRISE */
+
+      function showFinal() {
+        const finalSection = document.getElementById("final");
+
+        finalSection.classList.remove("hidden");
+
+        setTimeout(function () {
+          finalSection.scrollIntoView({
+            behavior: "smooth",
+          });
+        }, 100);
+
+        confetti();
+      }
+
+      /* CONFETTI */
+
+      function confetti() {
+        for (let i = 0; i < 80; i++) {
+          const item = document.createElement("div");
+
+          item.innerHTML = "❤";
+
+          item.style.position = "fixed";
+
+          item.style.left = Math.random() * 100 + "vw";
+
+          item.style.top = "-30px";
+
+          item.style.fontSize = Math.random() * 15 + 10 + "px";
+
+          item.style.color = "#ff9fb3";
+
+          item.style.zIndex = "9999";
+
+          item.style.pointerEvents = "none";
+
+          document.body.appendChild(item);
+
+          const animation = item.animate(
+            [
+              {
+                transform: "translateY(0) rotate(0deg)",
+                opacity: 1,
+              },
+
+              {
+                transform: "translateY(110vh) rotate(720deg)",
+                opacity: 0,
+              },
+            ],
+
+            {
+              duration: Math.random() * 2500 + 2000,
+
+              easing: "linear",
+            },
+          );
+
+          animation.onfinish = function () {
+            item.remove();
+          };
+        }
+      }
+    </script>
+  </body>
+</html>
